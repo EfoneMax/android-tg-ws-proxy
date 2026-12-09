@@ -128,9 +128,9 @@
     <string name="about_actions">Diagnostics and guide</string>
     <string name="about_project">Credits</string>
     <string name="about_author_label">Fork author</string>
-    <string name="about_author_subtitle">requiemsystems · github.com/requiemxdxd</string>
+    <string name="about_author_subtitle">%1$s · github.com/%1$s</string>
     <string name="about_repo_label">GitHub repository</string>
-    <string name="about_repo_subtitle">github.com/requiemxdxd/android-tg-ws-proxy</string>
+    <string name="about_repo_subtitle">github.com/%1$s/%2$s</string>
     <string name="about_discussions_label">Discussions</string>
     <string name="about_discussions_subtitle">ISP questions, ideas and community chat</string>
     <string name="about_core_label">Core</string>
@@ -163,7 +163,7 @@
     <string name="report_problem_subtitle">Pre-filled GitHub Issue with device model and Android version</string>
     <string name="changelog_dialog_title">Changelog</string>
     <string name="changelog_all_releases">All releases</string>
-    <string name="current_version_changelog">## Fixes\n- **Media loading stability:** fixed `ClosedReceiveChannelException` race in `bridgeWsReencrypt` / `bridgeTcpReencrypt` and `CfH2Pool` that caused false Cloudflare domain demotions and endless strategy switching.\n- **Per-DC switch cooldown:** added a 4-second cooldown in `CfBalancer` so parallel media sockets share the newly selected domain instead of flapping.\n- **Clean pool failover:** stale pooled sockets fail over quietly without triggering route auto-tuning.\n\n## About &amp; UI\n- **Markdown rendering:** changelog and update dialogs now render headings, bullet lists, **bold**, *italic* and `code` cleanly.\n- **Tap version badge:** tap the version pill in About to view what\'s new at any time.\n- **Report a problem:** opens a pre-filled GitHub Issue with device model, Android version, active config and recent warnings.\n- **Discussions:** quick link to GitHub Discussions for ISP questions and feature ideas.</string>
+    <string name="current_version_changelog">## This fork\n- **Update source:** update checks, releases and issue links now point to this fork.\n- **Signing:** releases are signed with the fork\'s own key; see README for verification.\n\n## Fixes\n- **Media loading stability:** fixed `ClosedReceiveChannelException` race in `bridgeWsReencrypt` / `bridgeTcpReencrypt` and `CfH2Pool` that caused false Cloudflare domain demotions and endless strategy switching.\n- **Per-DC switch cooldown:** added a 4-second cooldown in `CfBalancer` so parallel media sockets share the newly selected domain instead of flapping.\n- **Clean pool failover:** stale pooled sockets fail over quietly without triggering route auto-tuning.\n\n## About &amp; UI\n- **Markdown rendering:** changelog and update dialogs now render headings, bullet lists, **bold**, *italic* and `code` cleanly.\n- **Tap version badge:** tap the version pill in About to view what\'s new at any time.\n- **Report a problem:** opens a pre-filled GitHub Issue with device model, Android version, active config and recent warnings.\n- **Discussions:** quick link to GitHub Discussions for ISP questions and feature ideas.</string>
     <string name="help_title">How routing works</string>
     <string name="help_subtitle">Direct WS pool, Cloudflare HTTP/2 media and port 80 failover</string>
     <string name="understood">Done</string>

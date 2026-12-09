@@ -724,4 +724,21 @@ class ProxyCoreTest {
         assertTrue(decoded.contains("v1.2.1 (Core v1.12.0)"))
         assertTrue(decoded.contains("Sample timeout error"))
     }
+
+    @Test
+    fun testUpdateLinksUseConfiguredGitHubRepository() {
+        val owner = BuildConfig.GITHUB_OWNER
+        val repo = BuildConfig.GITHUB_REPO
+        val repoUrl = "https://github.com/$owner/$repo"
+
+        assertEquals("https://github.com/$owner", AppUpdater.AUTHOR_GITHUB_URL)
+        assertEquals(repoUrl, AppUpdater.REPO_GITHUB_URL)
+        assertEquals("$repoUrl/issues/new", AppUpdater.ISSUES_NEW_URL)
+        assertEquals("$repoUrl/discussions", AppUpdater.DISCUSSIONS_URL)
+        assertEquals("$repoUrl/releases", AppUpdater.RELEASES_URL)
+        assertEquals(
+            "https://api.github.com/repos/$owner/$repo/releases/latest",
+            AppUpdater.LATEST_RELEASE_API
+        )
+    }
 }

@@ -5,8 +5,17 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val githubOwner = providers.gradleProperty("githubOwner").orNull?.trim().orEmpty()
+val githubRepo = providers.gradleProperty("githubRepo").orNull?.trim().orEmpty()
+require(githubOwner.matches(Regex("[A-Za-z0-9_.-]+"))) {
+    "githubOwner in gradle.properties must be a valid GitHub owner"
+}
+require(githubRepo.matches(Regex("[A-Za-z0-9_.-]+"))) {
+    "githubRepo in gradle.properties must be a valid GitHub repository name"
+}
+
 base {
-    archivesName.set("TG-WS-Proxy-v1.2.1")
+    archivesName.set("TG-WS-Proxy-v1.2.2")
 }
 
 android {
@@ -17,8 +26,11 @@ android {
         applicationId = "com.requiemsystems.tgwsproxy"
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.2.1"
+        versionCode = 10
+        versionName = "1.2.2"
+
+        buildConfigField("String", "GITHUB_OWNER", "\"$githubOwner\"")
+        buildConfigField("String", "GITHUB_REPO", "\"$githubRepo\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

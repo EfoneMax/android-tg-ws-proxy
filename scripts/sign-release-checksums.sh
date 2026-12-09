@@ -6,7 +6,7 @@ RELEASE_DIR="${ROOT_DIR}/app/build/outputs/apk/release"
 PUBKEY="${ROOT_DIR}/security/release-signing-pubkey.pem"
 CERT_PEM="${ROOT_DIR}/security/release-signing-cert.pem"
 
-APK_PATH="$(ls -1 "${RELEASE_DIR}"/TG-WS-Proxy-v*-release.apk 2>/dev/null | head -n 1 || true)"
+APK_PATH="$(ls -t "${RELEASE_DIR}"/TG-WS-Proxy-v*-release.apk 2>/dev/null | head -n 1 || true)"
 if [[ -z "${APK_PATH}" || ! -f "${APK_PATH}" ]]; then
     echo "Release APK not found in ${RELEASE_DIR}" >&2
     exit 1
@@ -18,8 +18,13 @@ SIG_PATH="${RELEASE_DIR}/SHA256SUMS.sig"
 
 (
     cd "${RELEASE_DIR}"
-    shasum -a 256 "${APK_NAME}" > "SHA256SUMS"
-    shasum -a 256 -c "SHA256SUMS"
+    if command -v shasum >/dev/null 2>&1; then
+        shasum -a 256 "${APK_NAME}" > "SHA256SUMS"
+        shasum -a 256 -c "SHA256SUMS"
+    else
+        sha256sum "${APK_NAME}" > "SHA256SUMS"
+        sha256sum -c "SHA256SUMS"
+    fi
 )
 
 # Sign SHA256SUMS using the APK release keystore's RSA private key via temporary PKCS12 in 0700 tempdir
@@ -74,7 +79,8 @@ PY
 openssl dgst -sha256 -verify "${PUBKEY}" -signature "${SIG_PATH}" "${SUMS_PATH}"
 
 # Verify APK signature v2/v3 and certificate digest
-APKSIGNER="$(ls -1 "${HOME}"/Library/Android/sdk/build-tools/*/apksigner 2>/dev/null | tail -n 1 || true)"
+SDK_ROOT="${ANDROID_HOME:-${HOME}/Library/Android/sdk}"
+APKSIGNER="$(ls -1 "${SDK_ROOT}"/build-tools/*/apksigner 2>/dev/null | tail -n 1 || true)"
 if [[ -n "${APKSIGNER}" ]]; then
     "${APKSIGNER}" verify --verbose --print-certs "${APK_PATH}"
 fi

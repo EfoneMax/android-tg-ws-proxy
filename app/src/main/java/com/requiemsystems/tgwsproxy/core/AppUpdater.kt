@@ -1,6 +1,7 @@
 package com.requiemsystems.tgwsproxy.core
 
 import androidx.compose.runtime.Immutable
+import com.requiemsystems.tgwsproxy.BuildConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -28,12 +29,16 @@ sealed interface UpdateCheckOutcome {
 }
 
 object AppUpdater {
-    const val AUTHOR_GITHUB_URL = "https://github.com/requiemxdxd"
-    const val REPO_GITHUB_URL = "https://github.com/requiemxdxd/android-tg-ws-proxy"
-    const val ISSUES_NEW_URL = "$REPO_GITHUB_URL/issues/new"
-    const val DISCUSSIONS_URL = "$REPO_GITHUB_URL/discussions"
-    const val RELEASES_URL = "$REPO_GITHUB_URL/releases"
-    private const val LATEST_RELEASE_API = "https://api.github.com/repos/requiemxdxd/android-tg-ws-proxy/releases/latest"
+    private const val GITHUB_BASE_URL = "https://github.com"
+
+    // Configured in gradle.properties (githubOwner / githubRepo) via BuildConfig.
+    val AUTHOR_GITHUB_URL: String = "$GITHUB_BASE_URL/${BuildConfig.GITHUB_OWNER}"
+    val REPO_GITHUB_URL: String = "$GITHUB_BASE_URL/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}"
+    val ISSUES_NEW_URL: String = "$REPO_GITHUB_URL/issues/new"
+    val DISCUSSIONS_URL: String = "$REPO_GITHUB_URL/discussions"
+    val RELEASES_URL: String = "$REPO_GITHUB_URL/releases"
+    val LATEST_RELEASE_API: String =
+        "https://api.github.com/repos/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest"
 
     private val apiClient: OkHttpClient by lazy {
         OkHttpClient.Builder()

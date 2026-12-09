@@ -223,14 +223,14 @@ fun AppUpdateDialogPreview() {
             Box(modifier = Modifier.fillMaxSize()) {
                 AppUpdateDialog(
                     release = ReleaseUpdateInfo(
-                        tagName = "v1.2.1",
-                        versionName = "1.2.1",
-                        title = "TG WS Proxy v1.2.1",
+                        tagName = "v1.2.2",
+                        versionName = "1.2.2",
+                        title = "TG WS Proxy v1.2.2",
                         releaseNotes = stringResource(R.string.current_version_changelog),
-                        htmlUrl = "https://github.com/requiemxdxd/android-tg-ws-proxy/releases/tag/v1.2.1",
+                        htmlUrl = "${com.requiemsystems.tgwsproxy.core.AppUpdater.RELEASES_URL}/tag/v1.2.2",
                         apkDownloadUrl = null,
                         apkSizeBytes = 2_097_152L,
-                        apkFileName = "TG-WS-Proxy-v1.2.1-release.apk"
+                        apkFileName = "TG-WS-Proxy-v1.2.2-release.apk"
                     ),
                     onOpenGitHub = {},
                     onDismiss = {}

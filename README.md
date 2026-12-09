@@ -4,8 +4,8 @@
 
 **Локальный MTProto-прокси для Telegram на базе WebSocket и HTTP/2 с интерфейсом Material Design 3**
 
-[![Android CI](https://github.com/requiemxdxd/android-tg-ws-proxy/actions/workflows/android-ci.yml/badge.svg)](https://github.com/requiemxdxd/android-tg-ws-proxy/actions/workflows/android-ci.yml)
-[![Release](https://img.shields.io/github/v/release/requiemxdxd/android-tg-ws-proxy?label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/requiemxdxd/android-tg-ws-proxy/releases)
+[![Android CI](https://github.com/EfoneMax/android-tg-ws-proxy/actions/workflows/android-ci.yml/badge.svg)](https://github.com/EfoneMax/android-tg-ws-proxy/actions/workflows/android-ci.yml)
+[![Release](https://img.shields.io/github/v/release/EfoneMax/android-tg-ws-proxy?label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/EfoneMax/android-tg-ws-proxy/releases)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Pure%20Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -73,7 +73,7 @@ Telegram (127.0.0.1:1443)
 
 ## Установка и запуск
 
-1. Скачайте последний `TG-WS-Proxy-v*.apk` на странице [**Releases**](https://github.com/requiemxdxd/android-tg-ws-proxy/releases) и установите его на Android 7.0+.
+1. Скачайте последний `TG-WS-Proxy-v*.apk` на странице [**Releases**](https://github.com/EfoneMax/android-tg-ws-proxy/releases) и установите его на Android 7.0+.
 2. На главном экране нажмите большую **кнопку питания**, чтобы запустить локальный прокси.
 3. Нажмите **«Подключить в Telegram»** — приложение передаст параметры `tg://proxy?...` напрямую в установленный клиент Telegram (поддерживаются официальный клиент, AyuGram, exteraGram, Nekogram, Cherrygram, Nagram, Nicegram, Forkgram и др.).
 4. Если появится плашка **«Работа в фоне»**, нажмите **«Разрешить»** и отключите оптимизацию батареи для приложения, чтобы Android не останавливал сервис при погашенном экране.
@@ -120,7 +120,7 @@ Telegram (127.0.0.1:1443)
 
 ### Отладочная сборка и юнит-тесты
 ```bash
-git clone https://github.com/requiemxdxd/android-tg-ws-proxy.git
+git clone https://github.com/EfoneMax/android-tg-ws-proxy.git
 cd android-tg-ws-proxy
 ./gradlew testDebugUnitTest assembleDebug
 ```
@@ -142,25 +142,51 @@ KEY_PASSWORD=your_key_password
 ```
 Собранный и подписанный APK будет находиться по пути `app/build/outputs/apk/release/TG-WS-Proxy-v*-release.apk`.
 
+### Настройка репозитория для автообновления
+
+Репозиторий, откуда приложение берёт проверку обновлений, страницу релиза, Issues, Discussions и ссылки в «О приложении», задаётся в `gradle.properties`:
+
+```properties
+githubOwner=EfoneMax
+githubRepo=android-tg-ws-proxy
+```
+
+Значения попадают в `BuildConfig.GITHUB_OWNER` / `BuildConfig.GITHUB_REPO` и используются `AppUpdater`, поэтому для форка достаточно изменить их и пересобрать APK — правки в Kotlin не нужны. Проверка идёт через `https://api.github.com/repos/<owner>/<repo>/releases/latest`; после обнаружения новой версии opens the release page (автоматической установки APK нет).
+
+### Автоматический релиз подписанного APK
+
+Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) срабатывает на push тега `v*` (например, `git tag v1.2.2 && git push origin v1.2.2`), собирает подписанный release APK, создаёт `SHA256SUMS` + RSA-подпись и публикует всё это в GitHub Release форка.
+
+Перед первым релизом добавьте в **Settings → Secrets and variables → Actions → Repository secrets**:
+
+| Secret | Значение |
+| :--- | :--- |
+| `KEYSTORE_BASE64` | Содержимое `keystore/release.jks` в base64 (`base64 -w0 keystore/release.jks`) |
+| `KEYSTORE_PASSWORD` | Пароль хранилища ключей |
+| `KEY_ALIAS` | Псевдоним ключа |
+| `KEY_PASSWORD` | Пароль ключа |
+
+Важно: `versionName` в `app/build.gradle.kts` и имя тега должны совпадать (например, `1.2.2` и `v1.2.2`), иначе приложение не сочтёт релиз обновлением.
+
 ---
 
 ## Криптография и проверка подлинности APK
 
 Каждый официальный релиз подписывается **APK Signature Scheme v2 + v3** (без устаревшего JAR v1) выделенным RSA-2048 ключом, а к релизу прилагаются `SHA256SUMS`, отсоединенная RSA-подпись `SHA256SUMS.sig` и публичный сертификат:
 
-- **Subject:** `CN=TG WS Proxy, OU=Mobile, O=requiemsystems, L=Global, C=US`
-- **Certificate SHA-256:** `691ae8296f61de93558707f09fb5e5e5dccec516489c6e4e6b16d060af0d9db8`
-- **Public Key SHA-256:** `ac0c551156b64fe19f796e9bea09c01bbf95c427465a6e2ba289812f6cf5c2a5`
+- **Subject:** `C=US, L=Global, O=EfoneMax, OU=Mobile, CN=TG WS Proxy`
+- **Certificate SHA-256:** `19c1a92c6fc445648cb36ad0634bbdd4f8bb1c39f450e05f51832195699b9661`
+- **Public Key SHA-256:** `c548c3cf029e444782290ec120cd55e8c588c9bebe2c371f9cb598e6d748b969`
 - **Публичный сертификат в репозитории:** [`security/release-signing-cert.pem`](security/release-signing-cert.pem) и [`security/release-signing-pubkey.pem`](security/release-signing-pubkey.pem)
 
 ### Проверка контрольной суммы и подписи
 
 ```bash
 # 1. Проверить SHA-256 хэш APK
-sha256sum -c verify-SHA256SUMS
+sha256sum -c SHA256SUMS
 
-# 2. Проверить RSA-подпись файла verify-SHA256SUMS публичным ключом
-openssl dgst -sha256 -verify verify-signing-pubkey.pem -signature verify-SHA256SUMS.sig verify-SHA256SUMS
+# 2. Проверить RSA-подпись SHA256SUMS публичным ключом из релиза
+openssl dgst -sha256 -verify release-signing-pubkey.pem -signature SHA256SUMS.sig SHA256SUMS
 
 # 3. Проверить V2/V3-подпись самого APK и отпечаток сертификата
 apksigner verify --verbose --print-certs TG-WS-Proxy-v*-release.apk
@@ -191,5 +217,6 @@ app/src/main/java/com/requiemsystems/tgwsproxy/
 ## Лицензия и благодарности
 
 - Исходный код распространяется по лицензии [**MIT**](LICENSE).
-- Автор Android-форка: **requiemsystems** ([@requiemxdxd](https://github.com/requiemxdxd)).
+- Автор исходного Android-форка: **requiemsystems** ([@requiemxdxd](https://github.com/requiemxdxd)).
+- Актуальный форк и релизы: [@EfoneMax](https://github.com/EfoneMax).
 - Оригинальный протокольный движок: [**Flowseal/tg-ws-proxy**](https://github.com/Flowseal/tg-ws-proxy).

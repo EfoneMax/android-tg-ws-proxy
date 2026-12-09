@@ -302,7 +302,7 @@ fun AboutScreen(
             Spacer(modifier = Modifier.height(4.dp))
             AboutRow(
                 title = stringResource(R.string.about_author_label),
-                subtitle = stringResource(R.string.about_author_subtitle),
+                subtitle = stringResource(R.string.about_author_subtitle, BuildConfig.GITHUB_OWNER),
                 onClick = { ExternalLinks.openUrl(context, AppUpdater.AUTHOR_GITHUB_URL) },
                 leading = {
                     Icon(
@@ -317,7 +317,11 @@ fun AboutScreen(
             HorizontalDivider(color = hairlineColor())
             AboutRow(
                 title = stringResource(R.string.about_repo_label),
-                subtitle = stringResource(R.string.about_repo_subtitle),
+                subtitle = stringResource(
+                    R.string.about_repo_subtitle,
+                    BuildConfig.GITHUB_OWNER,
+                    BuildConfig.GITHUB_REPO
+                ),
                 onClick = { ExternalLinks.openUrl(context, AppUpdater.REPO_GITHUB_URL) },
                 leading = {
                     Icon(
