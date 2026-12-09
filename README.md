@@ -19,9 +19,9 @@
 Протокольное ядро совместимо с [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) (`v1.12.0`) и полностью реализовано на **чистом Kotlin + OkHttp HTTP/2**.
 
 <p align="center">
-  <img src="docs/screenshots/proxy-home-v1.2.1.png" alt="TG WS Proxy v1.2.1 — Прокси" width="260" />
-  <img src="docs/screenshots/settings-v1.2.1.png" alt="TG WS Proxy v1.2.1 — Настройки" width="260" />
-  <img src="docs/screenshots/about-v1.2.1.png" alt="TG WS Proxy v1.2.1 — О приложении" width="260" />
+  <img src="docs/screenshots/proxy.png" alt="TG WS Proxy — Прокси" width="260" />
+  <img src="docs/screenshots/settings.png" alt="TG WS Proxy — Настройки" width="260" />
+  <img src="docs/screenshots/about.png" alt="TG WS Proxy — О приложении" width="260" />
 </p>
 
 ---
@@ -198,18 +198,20 @@ apksigner verify --verbose --print-certs TG-WS-Proxy-v*-release.apk
 
 ```text
 app/src/main/java/com/requiemsystems/tgwsproxy/
-├── core/                  # Сетевое ядро (MTProto, Fake TLS, RouteAutoTuner, TlsSplitSocket, пулы WS/H2/TCP, диагностика, AppUpdater)
+├── core/                         # Сетевое ядро (MTProto, Fake TLS, RouteAutoTuner, TlsSplitSocket, пулы WS/H2/TCP, диагностика, AppUpdater)
 ├── ui/
-│   ├── components/        # Карточки, кнопка питания, навигационная панель, бейджи маршрутов
-│   ├── screens/           # Экраны «Прокси», «Настройки», «Логи», «Инфо»
-│   └── theme/             # Типографика, скругления, Material You и 8 встроенных палитр
-├── MainActivity.kt        # Корневой экран и адаптивный контейнер навигации
-├── ProxyService.kt        # Foreground-сервис, телеметрия и управление жизненным циклом
-├── ProxyController.kt     # Инициализация конфигурации и запуск/остановка туннеля
-├── SettingsStore.kt       # DataStore-хранилище с @Immutable-снимками настроек
-├── NetworkMonitor.kt      # Реакция на смену Wi-Fi / мобильной сети
-├── ProxyTileService.kt    # Плитка в шторке быстрых настроек Android
-└── BootReceiver.kt        # Автозапуск после перезагрузки устройства
+│   ├── components/               # Карточки, кнопка питания, навигация, Markdown-рендерер, диалоги обновлений
+│   ├── screens/                  # Экраны «Прокси», «Настройки», «Логи», «Инфо»
+│   └── theme/                    # Типографика, скругления, Material You и 8 встроенных палитр
+├── MainActivity.kt               # Корневой экран и адаптивный контейнер навигации
+├── ProxyService.kt               # Foreground-сервис, телеметрия и управление жизненным циклом
+├── ProxyController.kt            # Инициализация конфигурации и запуск/остановка туннеля
+├── SettingsStore.kt              # DataStore-хранилище с @Immutable-снимками настроек
+├── NetworkMonitor.kt             # Реакция на смену Wi-Fi / мобильной сети
+├── BatteryOptimizationHelper.kt  # Запрос исключения из оптимизации батареи Android
+├── ProxyTileService.kt           # Плитка в шторке быстрых настроек Android
+├── BootReceiver.kt               # Автозапуск после перезагрузки устройства
+└── LogEntry.kt                   # Модель записи живого лога
 ```
 
 ---
@@ -217,6 +219,7 @@ app/src/main/java/com/requiemsystems/tgwsproxy/
 ## Лицензия и благодарности
 
 - Исходный код распространяется по лицензии [**MIT**](LICENSE).
-- Автор исходного Android-форка: **requiemsystems** ([@requiemxdxd](https://github.com/requiemxdxd)).
+- Автор Android-проекта: **[@requiemxdxd](https://github.com/requiemxdxd)** (`requiemsystems`).
 - Актуальный форк и релизы: [@EfoneMax](https://github.com/EfoneMax).
 - Оригинальный протокольный движок: [**Flowseal/tg-ws-proxy**](https://github.com/Flowseal/tg-ws-proxy).
+- Вопросы по провайдерам, идеи и предложения: [**GitHub Discussions**](https://github.com/EfoneMax/android-tg-ws-proxy/discussions), баг-репорты — [**Issues**](https://github.com/EfoneMax/android-tg-ws-proxy/issues).
