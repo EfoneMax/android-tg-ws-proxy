@@ -181,6 +181,8 @@ Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) сра
 
 ### Проверка контрольной суммы и подписи
 
+Скачайте APK, `SHA256SUMS`, `SHA256SUMS.sig` и `release-signing-pubkey.pem` в одну папку и выполняйте команды в ней:
+
 ```bash
 # 1. Проверить SHA-256 хэш APK
 sha256sum -c SHA256SUMS
